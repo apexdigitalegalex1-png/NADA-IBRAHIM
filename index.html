@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d1226">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1d1226; --night-2:#2e1a3a; --gold:#e9c98a; --gold-deep:#a8782f;
+  --rose:#c9566f; --paper:#fffaf4; --dawn:#f6e8de; --ink:#2a1631;
+  --display:"Aref Ruqaa","Amiri",serif; --body:"Amiri","Aref Ruqaa",serif;
+  --latin:"Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--dawn);color:var(--ink);font-family:var(--body);min-height:100vh}
+body.locked{overflow:hidden}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* ---------- lock (midnight) ---------- */
+.lock{
+  position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(120% 90% at 50% 40%,var(--night-2) 0%,var(--night) 65%);
+  color:var(--paper);text-align:center;
+  clip-path:circle(150% at 50% 55%);
+  transition:clip-path 1.2s cubic-bezier(.65,0,.35,1);
+}
+.lock.opening{clip-path:circle(0% at 50% 55%)}
+.sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sparks i{position:absolute;border-radius:50%;background:var(--gold);opacity:.15;animation:tw 5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.7}}
+.lock-inner{position:relative;width:min(100%,420px)}
+.hny{
+  font-family:var(--latin);font-style:italic;font-weight:500;direction:ltr;
+  font-size:clamp(3.4rem,17vw,6.5rem);line-height:.95;margin:0;color:var(--gold);
+  letter-spacing:-.01em;
+}
+.tag{font-family:var(--display);font-size:clamp(1.7rem,6.5vw,2.3rem);margin:18px 0 38px;font-weight:400}
+form{display:flex;flex-direction:column;align-items:center;gap:14px}
+label{font-size:1.15rem;opacity:.85}
+.field{
+  width:100%;max-width:240px;text-align:center;direction:ltr;
+  font:700 1.8rem/1 var(--latin);letter-spacing:.2em;color:var(--paper);
+  background:transparent;border:0;border-bottom:2px solid var(--gold);padding:10px 4px;border-radius:0;
+}
+.field::placeholder{color:rgba(255,250,244,.35)}
+.field:focus{outline:none;border-bottom-color:var(--rose);box-shadow:0 8px 14px -12px var(--rose)}
+.go{
+  font:700 1.25rem var(--display);color:var(--night);background:var(--gold);border:0;
+  padding:12px 38px;border-radius:999px;cursor:pointer;margin-top:6px;
+}
+.go:hover{background:#f3d9a3}
+.err{min-height:1.6em;margin:0;color:#ffb3c1;font-size:1.1rem}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ---------- reveal (dawn) ---------- */
+main{max-width:1000px;margin:0 auto;padding:clamp(28px,6vw,72px) 18px 72px}
+.letter{
+  position:relative;max-width:640px;margin:0 auto;background:var(--paper);
+  padding:clamp(32px,7vw,64px) clamp(24px,6vw,56px);
+  border:1px solid #ead7c6;box-shadow:0 22px 40px -28px rgba(42,22,49,.45);
+}
+.letter::before{content:"";position:absolute;inset:8px;border:1px solid #efdcc9;pointer-events:none}
+.letter h1{
+  font-family:var(--latin);font-style:italic;font-weight:500;direction:ltr;text-align:center;
+  font-size:clamp(2.4rem,9vw,3.4rem);margin:0 0 6px;color:var(--gold-deep);line-height:1;
+}
+.letter .sub{font-family:var(--display);text-align:center;font-size:1.6rem;margin:0 0 30px;color:var(--ink)}
+.letter p{font-size:clamp(1.25rem,4.4vw,1.45rem);line-height:2.15;margin:0 0 1.1em;max-width:34em}
+.letter p:last-child{margin-bottom:0}
+.heart{color:var(--rose)}
+
+.photos{margin:clamp(48px,9vw,88px) auto 0;columns:2;column-gap:16px}
+@media(min-width:860px){.photos{columns:3;column-gap:24px}}
+.shot{
+  display:block;width:100%;margin:0 0 18px;padding:8px;background:#fff;border:0;cursor:zoom-in;
+  break-inside:avoid;box-shadow:0 14px 26px -18px rgba(42,22,49,.55);
+  transition:transform .25s ease;
+}
+.shot img{display:block;width:100%;height:auto}
+.shot:nth-child(3n+1){transform:rotate(-1.6deg)}
+.shot:nth-child(3n+2){transform:rotate(1.2deg)}
+.shot:nth-child(3n){transform:rotate(-.5deg)}
+.shot:hover{transform:rotate(0) scale(1.02)}
+
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(29,18,38,.88)}
+dialog img{display:block;max-width:96vw;max-height:92vh;border:8px solid #fff}
+
+@media(prefers-reduced-motion:reduce){
+  .lock{transition:none}.sparks i{animation:none;opacity:.35}.shake{animation:none}.shot{transition:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<section class="lock" id="lock" aria-label="قفل الهدية">
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+  <div class="lock-inner">
+    <h1 class="hny">Happy New Year</h1>
+    <p class="tag">أحلى سنة في حياتي</p>
+    <form id="form" autocomplete="off">
+      <label for="pw">اكتب الباسورد عشان تفتح</label>
+      <input class="field" id="pw" type="text" inputmode="text" placeholder="--/--" maxlength="10" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="err" id="err" role="alert"></p>
+      <button class="go" type="submit">افتح</button>
+    </form>
+  </div>
+</section>
+
+<main id="main" hidden>
+  <article class="letter">
+    <h1>Happy New Year</h1>
+    <p class="sub">أحلى سنة في حياتي</p>
+    <p>سنة جديدة بتبدأ، وعاوزة أقولك إني مبسوطة أوي إننا سوا، ومبسوطة بوجودك، وفرحانة أوي باللي وصلنا له.</p>
+    <p>ونفضل نعيش مع بعض تفاصيل كتير حلوة، ونعمل ذكريات أحلى من كل اللي فات <span class="heart">♥</span></p>
+    <p>كل سنة وإنت أحلى حاجة حصلتلي في حياتي، وكل سنة وإنت أقرب شخص ليا.</p>
+    <p>يارب تكون سنة حلوة وتحقق كل اللي نفسك فيه، وأشوفك أنجح حد في الدنيا، ونكون مع بعض فيها سوا وأقرب لبعض من أي وقت فات يا حبيبي.</p>
+    <p>بحبك أوي، ويارب كل السنين اللي جاية نبدأها دايمًا وإحنا سوا <span class="heart">♥</span>🫂</p>
+  </article>
+
+  <section class="photos" aria-label="صورنا">
+      <button class="shot" type="button" data-src="photos/2.jpg"><img src="photos/2.jpg" width="675" height="1200" alt="صورة لينا سوا" loading="lazy"></button>
+      <button class="shot" type="button" data-src="photos/1.jpg"><img src="photos/1.jpg" width="900" height="1200" alt="صورة لينا سوا" loading="lazy"></button>
+      <button class="shot" type="button" data-src="photos/4.jpg"><img src="photos/4.jpg" width="900" height="1200" alt="صورة لينا سوا" loading="lazy"></button>
+      <button class="shot" type="button" data-src="photos/3.jpg"><img src="photos/3.jpg" width="1200" height="964" alt="صورة لينا سوا" loading="lazy"></button>
+      <button class="shot" type="button" data-src="photos/6.jpg"><img src="photos/6.jpg" width="900" height="1200" alt="صورة لينا سوا" loading="lazy"></button>
+      <button class="shot" type="button" data-src="photos/5.jpg"><img src="photos/5.jpg" width="675" height="1200" alt="صورة لينا سوا" loading="lazy"></button>
+      <button class="shot" type="button" data-src="photos/7.jpg"><img src="photos/7.jpg" width="900" height="1200" alt="صورة لينا سوا" loading="lazy"></button>
+      <button class="shot" type="button" data-src="photos/9.jpg"><img src="photos/9.jpg" width="676" height="1200" alt="صورة لينا سوا" loading="lazy"></button>
+      <button class="shot" type="button" data-src="photos/8.jpg"><img src="photos/8.jpg" width="675" height="1200" alt="صورة لينا سوا" loading="lazy"></button>
+  </section>
+</main>
+
+<dialog id="box"><img id="big" alt="صورة مكبّرة"></dialog>
+
+<script>
+(function(){
+  // Password check (digits only, so 12/11 · 12-11 · 1211 all work).
+  var HASH = 4350703467010807;
+  var cyrb53 = function(str, seed){
+    seed = seed || 0;
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0, ch; i < str.length; i++){
+      ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1>>>16), 2246822507) ^ Math.imul(h2 ^ (h2>>>13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2>>>16), 2246822507) ^ Math.imul(h1 ^ (h1>>>13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1>>>0);
+  };
+  var norm = function(s){
+    return s.replace(/[\u0660-\u0669]/g, function(d){ return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d); })
+            .replace(/\D/g, "");
+  };
+
+  var lock = document.getElementById("lock"),
+      main = document.getElementById("main"),
+      form = document.getElementById("form"),
+      pw = document.getElementById("pw"),
+      err = document.getElementById("err"),
+      sparks = document.getElementById("sparks");
+
+  // soft gold sparks on the lock screen
+  for (var i = 0; i < 18; i++){
+    var s = document.createElement("i"), z = 2 + Math.round(((i*37)%5));
+    s.style.cssText = "left:" + ((i*53)%100) + "%;top:" + ((i*29+11)%100) + "%;width:" + z + "px;height:" + z +
+                      "px;animation-delay:-" + ((i*7)%50)/10 + "s;animation-duration:" + (4 + (i%4)) + "s";
+    sparks.appendChild(s);
+  }
+  pw.focus({preventScroll:true});
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (cyrb53("gift:" + norm(pw.value)) === HASH){
+      err.textContent = "";
+      main.hidden = false;
+      window.scrollTo(0, 0);
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      lock.classList.add("opening");
+      var done = function(){ lock.remove(); document.body.classList.remove("locked"); };
+      if (reduce) done(); else setTimeout(done, 1250);
+    } else {
+      err.textContent = "الباسورد غلط، جرّب تاني";
+      form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+      pw.select();
+    }
+  });
+
+  // photo viewer
+  var box = document.getElementById("box"), big = document.getElementById("big");
+  document.querySelectorAll(".shot").forEach(function(b){
+    b.addEventListener("click", function(){
+      big.src = b.getAttribute("data-src");
+      if (box.showModal) box.showModal(); else box.setAttribute("open", "");
+    });
+  });
+  box.addEventListener("click", function(){ box.close ? box.close() : box.removeAttribute("open"); });
+})();
+</script>
+</body>
+</html>
