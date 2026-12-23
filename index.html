@@ -78,8 +78,8 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .lock>*:not(#sky){position:relative}
 .heart{width:min(62vw,30vh,270px);overflow:visible;animation:beat 1.6s ease-in-out 3s infinite}
-.line{fill:none;stroke:url(#au);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;filter:drop-shadow(0 0 7px #e9c98a);animation:draw 2.3s cubic-bezier(.6,0,.3,1) .3s both}
-.fill{fill:url(#in);animation:bloom 1.4s ease 2.4s both}
+.line{fill:none;stroke:#e0435f;stroke-linejoin:round;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;animation:draw 2.3s cubic-bezier(.6,0,.3,1) .3s both}
+.fill{fill:#e0435f;animation:bloom 1.4s ease 2.4s both}
 @keyframes draw{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}}
 @keyframes bloom{from{opacity:0}}
 @keyframes beat{14%,42%{transform:scale(1.07)}28%,60%{transform:scale(1)}}
@@ -91,17 +91,15 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
 .lock .tag{animation-delay:4.2s;animation-fill-mode:both}
 .lock form{animation-delay:4.6s;animation-fill-mode:both}
 .lock form.shake{animation:shake .45s}
+.date{text-align:center;margin:-22px 0 34px;font:700 1.4rem var(--t);color:var(--rose)}
+.day .shot{border:1px solid #d9b16a;outline:1px solid #d9b16a;outline-offset:-6px;padding:12px}
+.day .shot:first-child{grid-column:1/-1;justify-self:center;width:100%;max-width:600px;margin-top:0}
 </style>
 </head>
 <body class="locked">
 <section class="lock night" id="lock" aria-label="قفل الهدية">
 <canvas id="sky" aria-hidden="true"></canvas>
-<svg class="heart" id="heart" viewBox="0 0 200 180" aria-hidden="true">
-<defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c4"/><stop offset=".5" stop-color="#e9c98a"/><stop offset="1" stop-color="#e0617d"/></linearGradient>
-<radialGradient id="in"><stop stop-color="#e0617d" stop-opacity=".55"/><stop offset="1" stop-color="#c9566f" stop-opacity=".06"/></radialGradient></defs>
-<path class="fill" d="M100 168C60 138 16 108 16 62C16 32 38 14 62 14C80 14 94 25 100 44C106 25 120 14 138 14C162 14 184 32 184 62C184 108 140 138 100 168Z"/>
-<path class="line" pathLength="1" d="M100 168C60 138 16 108 16 62C16 32 38 14 62 14C80 14 94 25 100 44"/><path class="line" pathLength="1" d="M100 168C140 138 184 108 184 62C184 32 162 14 138 14C120 14 106 25 100 44"/>
-</svg>
+<svg class="heart" id="heart" viewBox="0 0 200 180" aria-hidden="true"><path class="fill" d="M100 165C100 165 20 115 20 62C20 37 40 20 62 20C80 20 93 31 100 45C107 31 120 20 138 20C160 20 180 37 180 62C180 115 100 165 100 165Z"/><path class="line" pathLength="1" d="M100 165C100 165 20 115 20 62C20 37 40 20 62 20C80 20 93 31 100 45C107 31 120 20 138 20C160 20 180 37 180 62C180 115 100 165 100 165Z"/></svg>
 <div class="name"><h1>حكايتنا</h1><i></i></div>
 <p class="tag">أحلى حكاية في حياتي</p>
 <form id="form" autocomplete="off">
@@ -123,7 +121,7 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
 <button class="start" id="start">▶ شغّل حكايتنا</button>
 <div id="story"></div>
 <div class="end">ولسه الحكاية مكملة ♥
-<a href="https://on.soundcloud.com/TGmReR86OsE3ZrM4GP" target="_blank" rel="noopener"><img src="qr.png" alt="كود الأغنية" width="996" height="996">اعمل سكان أو دوس على الكود</a></div>
+<a href="https://on.soundcloud.com/TGmReR86OsE3ZrM4GP" target="_blank" rel="noopener"><img src="qr.png" alt="كود الأغنية" width="740" height="740">اعمل سكان أو دوس على الكود</a></div>
 <div class="thread" aria-hidden="true"><i id="fill"></i><b id="tip">♥</b></div>
 </main>
 <audio id="song" src="song.mp3" loop preload="auto"></audio>
@@ -158,10 +156,10 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
 
 var $=function(i){return document.getElementById(i)},song=$("song"),music=$("music"),box=$("box");
 var C=[
-["يوم فرحتنا",[["v1","أول خطوة وإيدي في إيدك",1],["17","فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه"],["v2","وأحلى تورتة عشان كانت معاك",1],["7","إيدي في إيدك.. ده أحلى مكان ليا"],["6","الفرحة اللي في عنينا كانت أحلى من كل الزينة"],["smoke","إيدينا في بعض.. ومش هسيبها"]]],
+["يوم فرحتنا",[["e2","نِدا.. إبراهيم وندى، ١١ ديسمبر ٢٠٢٦"],["e1","من اليوم ده والحكاية بقت رسمي"],["e4","إيدي في إيدك.. ده أحلى مكان ليا"],["e3","وسندت عليك.. واطمنت"],["v1","أول خطوة وإيدي في إيدك",1],["17","فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه"],["v2","وأحلى تورتة عشان كانت معاك",1],["6","الفرحة اللي في عنينا كانت أحلى من كل الزينة"],["smoke","إيدينا في بعض.. ومش هسيبها"]]],
 ["إنت وأنا",[["14","قربك ليا هو أحلى حاجة في يومي"],["v7","انت عارف انا بحب اليوم دا ازاي♥️",1],["2","ضحكتك دي أحلى حاجة بشوفها"],["v4","وضحكتك لما تملى الكادر",1],["5","جنبك بحس بالأمان والراحة"],["15","ضحكتنا سوا مبتخلصش.. ويارب تفضل كده طول العمر"]]],
-["خروجاتنا",[["4","أنا وإنت.. وأي مكان بيحلو لما نروحه سوا"],["v5","بحب ضحكتك وإنت على طبيعتك",1],["18","ولسه قدامنا خروجات وحكايات كتير سوا"],["16","فرحتك هي فرحتي، وبحب أشوفك مبسوط"],["8","قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص"],["13","حتى أبسط أكلة معاك بتبقى أحلى وجبة"]]],
-["تفاصيلنا",[["3","بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا"],["v3","واهتمامك بأصغر حاجة تخصني",1],["v6","ماشيين سوا، وإيدي مش سايبة إيدك",1],["9","ومعاك بحلم بكل اللي جاي"]]]];
+["خروجاتنا",[["4","أنا وإنت.. وأي مكان بيحلو لما نروحه سوا"],["v5","بحب ضحكتك وإنت على طبيعتك",1],["18","ولسه قدامنا خروجات وحكايات كتير سوا"],["16","فرحتك هي فرحتي، وبحب أشوفك مبسوط"],["8","قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص"],["13","حتى أبسط أكلة معاك بتبقى أحلى وجبة"],["m1","ولفّتنا في المحلات"],["v8","وهزارنا اللي ملوش حل",1],["m3","أنا وإنت.. بس بشخصيتنا الكرتون"]]],
+["تفاصيلنا",[["3","بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا"],["v3","واهتمامك بأصغر حاجة تخصني",1],["v6","ماشيين سوا، وإيدي مش سايبة إيدك",1],["m2","خطوتنا سوا"],["9","ومعاك بحلم بكل اللي جاي"]]]];
 var all=[],R=[-2,1.6,-1,2];
 C.forEach(function(c){
  var h=document.createElement("h2");h.className="ch";h.textContent=c[0];
@@ -173,6 +171,7 @@ C.forEach(function(c){
   f.firstChild.onclick=function(){open(n,false)};g.appendChild(f);
  });
  $("story").append(h,g);
+ if(c[0]==="يوم فرحتنا"){g.classList.add("day");var d=document.createElement("p");d.className="date";d.textContent="١١ ديسمبر ٢٠٢٦";h.after(d)}
 });
 var vids=[].slice.call(document.querySelectorAll(".shot video"));
 vids.forEach(function(v){v.muted=true;v.onloadedmetadata=function(){v.width=v.videoWidth;v.height=v.videoHeight}});
@@ -196,7 +195,7 @@ function show(n){
  var cap=document.createElement("div");cap.className="cap";cap.textContent=m[1];
  $("bg").style.backgroundImage='url("'+m[0]+'.jpg")';
  if(m[2]){
-  var sound=/^v[127]$/.test(m[0]);
+  var sound=/^v[1278]$/.test(m[0]);
   media=vid;vid.src=m[0]+".mp4";vid.poster=m[0]+".jpg";vid.muted=!sound;vid.loop=!auto;
   st.appendChild(vid);setSong(!sound);
   var p=vid.play();if(p&&p.catch)p.catch(function(e){if(e.name==="NotAllowedError"){vid.muted=true;playq(vid)}});
@@ -247,7 +246,7 @@ box.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")show(cur+1);if
   size();addEventListener("resize",size);
   var paths=document.querySelectorAll(".line"),P=[];
   for(var i=0;i<320;i++){
-   var path=paths[i%2],q=path.getPointAtLength(Math.random()*path.getTotalLength());
+   var path=paths[i%paths.length],q=path.getPointAtLength(Math.random()*path.getTotalLength());
    P.push({u:q.x+(Math.random()-.5)*14,v:q.y+(Math.random()-.5)*14,x:Math.random()*W,y:Math.random()*H,
     r:.5+Math.random()*1.7,p:Math.random()*6.3,dust:i>=230,c:i%5?"233,201,138":"240,120,150"});
   }
