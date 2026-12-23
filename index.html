@@ -2,19 +2,19 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy New Year</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حكايتنا</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1d1226">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mada:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#1d1226; --night-2:#2e1a3a; --gold:#e9c98a; --gold-deep:#a8782f;
   --rose:#c9566f; --paper:#fffaf4; --dawn:#f6e8de; --ink:#2a1631;
-  --display:"Aref Ruqaa","Amiri",serif; --body:"Amiri","Aref Ruqaa",serif;
-  --latin:"Cormorant Garamond",Georgia,serif;
+  --display:"SF Mada","Mada",sans-serif; --body:"SF Mada","Mada",sans-serif;
+  --latin:"SF Mada","Mada",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -36,7 +36,7 @@ body.locked{overflow:hidden}
 @keyframes tw{50%{opacity:.7}}
 .lock-inner{position:relative;width:min(100%,420px)}
 .hny{
-  font-family:var(--latin);font-style:italic;font-weight:500;direction:ltr;
+  font-family:var(--latin);font-weight:700;
   font-size:clamp(2.6rem,13vw,6.5rem);white-space:nowrap;line-height:.95;margin:0;color:var(--gold);
   letter-spacing:-.01em;
 }
@@ -68,7 +68,7 @@ main{max-width:1000px;margin:0 auto;padding:clamp(28px,6vw,72px) 18px 72px}
 }
 .letter::before{content:"";position:absolute;inset:8px;border:1px solid #efdcc9;pointer-events:none}
 .letter h1{
-  font-family:var(--latin);font-style:italic;font-weight:500;direction:ltr;text-align:center;
+  font-family:var(--latin);font-weight:700;text-align:center;
   font-size:clamp(2.4rem,9vw,3.4rem);margin:0 0 6px;color:var(--gold-deep);line-height:1;
 }
 .letter .sub{font-family:var(--display);text-align:center;font-size:1.6rem;margin:0 0 30px;color:var(--ink)}
@@ -151,6 +151,9 @@ dialog figcaption{font-family:var(--display);font-size:1.25rem;line-height:1.9;t
   .lock{transition:none}.sparks i{animation:none;opacity:.35}.shake{animation:none}.shot,.shot.done,.shot figcaption{transition:none}
   .hearts{display:none}.music.playing{animation:none}main.play .letter,main.play .letter > *{animation:none}
 }
+.shot video{cursor:pointer}
+.qr{position:relative;z-index:1;display:block;width:min(100%,260px);margin:48px auto 0;text-align:center;color:var(--ink);text-decoration:none;font-size:1.15rem}
+.qr img{display:block;width:100%;height:auto;margin-bottom:10px;background:#fff}
 </style>
 </head>
 <body class="locked">
@@ -158,7 +161,7 @@ dialog figcaption{font-family:var(--display);font-size:1.25rem;line-height:1.9;t
 <section class="lock" id="lock" aria-label="قفل الهدية">
   <div class="sparks" id="sparks" aria-hidden="true"></div>
   <div class="lock-inner">
-    <h1 class="hny">Happy New Year</h1>
+    <h1 class="hny">حكايتنا</h1>
     <p class="tag">أحلى سنة في حياتي</p>
     <form id="form" autocomplete="off">
       <label for="pw">اكتب الباسورد عشان تفتح</label>
@@ -172,7 +175,7 @@ dialog figcaption{font-family:var(--display);font-size:1.25rem;line-height:1.9;t
 <main id="main" hidden>
   <div class="hearts" id="hearts" aria-hidden="true"></div>
   <article class="letter">
-    <h1 style="--i:0">Happy New Year</h1>
+    <h1 style="--i:0">حكايتنا</h1>
     <p style="--i:1" class="sub">أحلى سنة في حياتي</p>
     <p style="--i:2">سنة جديدة بتبدأ، وعاوزة أقولك إني مبسوطة أوي إننا سوا، ومبسوطة بوجودك، وفرحانة أوي باللي وصلنا له.</p>
     <p style="--i:3">ونفضل نعيش مع بعض تفاصيل كتير حلوة، ونعمل ذكريات أحلى من كل اللي فات <span class="heart">♥</span></p>
@@ -184,26 +187,29 @@ dialog figcaption{font-family:var(--display);font-size:1.25rem;line-height:1.9;t
   <div class="orn" aria-hidden="true">♥</div>
 
   <section class="photos" aria-label="صورنا">
-      <figure class="shot"><button type="button" data-src="photos/12.jpg" data-cap="١١ ديسمبر.. اليوم اللي بقينا فيه لبعض رسمي، وأحلى يوم في عمري"><img src="photos/12.jpg" width="740" height="898" alt="١١ ديسمبر.. اليوم اللي بقينا فيه لبعض رسمي، وأحلى يوم في عمري" loading="lazy"></button><figcaption>١١ ديسمبر.. اليوم اللي بقينا فيه لبعض رسمي، وأحلى يوم في عمري</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/10.jpg" data-cap="كنت مكسوفة وفرحانة أوي، وإنت جنبي مخليني مطمّنة"><img src="photos/10.jpg" width="900" height="1200" alt="كنت مكسوفة وفرحانة أوي، وإنت جنبي مخليني مطمّنة" loading="lazy"></button><figcaption>كنت مكسوفة وفرحانة أوي، وإنت جنبي مخليني مطمّنة</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/11.jpg" data-cap="في حضنك بحس إن الدنيا كلها بخير"><img src="photos/11.jpg" width="674" height="1200" alt="في حضنك بحس إن الدنيا كلها بخير" loading="lazy"></button><figcaption>في حضنك بحس إن الدنيا كلها بخير</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/17.jpg" data-cap="فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه"><img src="photos/17.jpg" width="681" height="1200" alt="فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه" loading="lazy"></button><figcaption>فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/7.jpg" data-cap="إيدي في إيدك.. ده أحلى مكان ليا"><img src="photos/7.jpg" width="900" height="1200" alt="إيدي في إيدك.. ده أحلى مكان ليا" loading="lazy"></button><figcaption>إيدي في إيدك.. ده أحلى مكان ليا</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/6.jpg" data-cap="الفرحة اللي في عنينا كانت أحلى من كل الزينة"><img src="photos/6.jpg" width="900" height="1200" alt="الفرحة اللي في عنينا كانت أحلى من كل الزينة" loading="lazy"></button><figcaption>الفرحة اللي في عنينا كانت أحلى من كل الزينة</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/14.jpg" data-cap="قربك ليا هو أحلى حاجة في يومي"><img src="photos/14.jpg" width="675" height="1200" alt="قربك ليا هو أحلى حاجة في يومي" loading="lazy"></button><figcaption>قربك ليا هو أحلى حاجة في يومي</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/2.jpg" data-cap="ضحكتك دي أحلى حاجة بشوفها"><img src="photos/2.jpg" width="675" height="1200" alt="ضحكتك دي أحلى حاجة بشوفها" loading="lazy"></button><figcaption>ضحكتك دي أحلى حاجة بشوفها</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/5.jpg" data-cap="جنبك بحس بالأمان والراحة"><img src="photos/5.jpg" width="675" height="1200" alt="جنبك بحس بالأمان والراحة" loading="lazy"></button><figcaption>جنبك بحس بالأمان والراحة</figcaption></figure>
-      <figure class="shot video"><video controls playsinline preload="metadata" poster="photos/video.jpg" width="576" height="1024" aria-label="اللحظة دي كل ما أفتكرها بفرح وبضحك"><source src="media/story.mp4" type="video/mp4"></video><figcaption>اللحظة دي كل ما أفتكرها بفرح وبضحك</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/1.jpg" data-cap="أبسط خروجة معاك بتبقى يوم مميز"><img src="photos/1.jpg" width="900" height="1200" alt="أبسط خروجة معاك بتبقى يوم مميز" loading="lazy"></button><figcaption>أبسط خروجة معاك بتبقى يوم مميز</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/18.jpg" data-cap="ولسه قدامنا خروجات وحكايات كتير سوا"><img src="photos/18.jpg" width="900" height="1200" alt="ولسه قدامنا خروجات وحكايات كتير سوا" loading="lazy"></button><figcaption>ولسه قدامنا خروجات وحكايات كتير سوا</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/4.jpg" data-cap="أنا وإنت.. وأي مكان بيحلو لما نروحه سوا"><img src="photos/4.jpg" width="900" height="1200" alt="أنا وإنت.. وأي مكان بيحلو لما نروحه سوا" loading="lazy"></button><figcaption>أنا وإنت.. وأي مكان بيحلو لما نروحه سوا</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/15.jpg" data-cap="ضحكتنا سوا مبتخلصش.. ويارب تفضل كده طول العمر"><img src="photos/15.jpg" width="675" height="1200" alt="ضحكتنا سوا مبتخلصش.. ويارب تفضل كده طول العمر" loading="lazy"></button><figcaption>ضحكتنا سوا مبتخلصش.. ويارب تفضل كده طول العمر</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/3.jpg" data-cap="بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا"><img src="photos/3.jpg" width="1200" height="964" alt="بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا" loading="lazy"></button><figcaption>بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/16.jpg" data-cap="فرحتك هي فرحتي، وبحب أشوفك مبسوط"><img src="photos/16.jpg" width="675" height="1200" alt="فرحتك هي فرحتي، وبحب أشوفك مبسوط" loading="lazy"></button><figcaption>فرحتك هي فرحتي، وبحب أشوفك مبسوط</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/8.jpg" data-cap="قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص"><img src="photos/8.jpg" width="675" height="1200" alt="قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص" loading="lazy"></button><figcaption>قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/13.jpg" data-cap="حتى أبسط أكلة معاك بتبقى أحلى وجبة"><img src="photos/13.jpg" width="1200" height="675" alt="حتى أبسط أكلة معاك بتبقى أحلى وجبة" loading="lazy"></button><figcaption>حتى أبسط أكلة معاك بتبقى أحلى وجبة</figcaption></figure>
-      <figure class="shot"><button type="button" data-src="photos/9.jpg" data-cap="ومعاك بحلم بكل اللي جاي"><img src="photos/9.jpg" width="676" height="1200" alt="ومعاك بحلم بكل اللي جاي" loading="lazy"></button><figcaption>ومعاك بحلم بكل اللي جاي</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/17.jpg" data-cap="فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه"><img src="photos/17.jpg" width="681" height="1200" alt="فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه" loading="lazy"></button><figcaption>فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/7.jpg" data-cap="إيدي في إيدك.. ده أحلى مكان ليا"><img src="photos/7.jpg" width="900" height="1200" alt="إيدي في إيدك.. ده أحلى مكان ليا" loading="lazy"></button><figcaption>إيدي في إيدك.. ده أحلى مكان ليا</figcaption></figure>
+<figure class="shot video"><video muted loop playsinline preload="metadata" poster="media/v3.jpg" src="media/v3.mp4" width="576" height="1024" tabindex="0" aria-label="فيديو لينا"></video></figure>
+<figure class="shot"><button type="button" data-src="photos/6.jpg" data-cap="الفرحة اللي في عنينا كانت أحلى من كل الزينة"><img src="photos/6.jpg" width="900" height="1200" alt="الفرحة اللي في عنينا كانت أحلى من كل الزينة" loading="lazy"></button><figcaption>الفرحة اللي في عنينا كانت أحلى من كل الزينة</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/14.jpg" data-cap="قربك ليا هو أحلى حاجة في يومي"><img src="photos/14.jpg" width="675" height="1200" alt="قربك ليا هو أحلى حاجة في يومي" loading="lazy"></button><figcaption>قربك ليا هو أحلى حاجة في يومي</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/2.jpg" data-cap="ضحكتك دي أحلى حاجة بشوفها"><img src="photos/2.jpg" width="675" height="1200" alt="ضحكتك دي أحلى حاجة بشوفها" loading="lazy"></button><figcaption>ضحكتك دي أحلى حاجة بشوفها</figcaption></figure>
+<figure class="shot video"><video muted loop playsinline preload="metadata" poster="media/v4.jpg" src="media/v4.mp4" width="576" height="1024" tabindex="0" aria-label="فيديو لينا"></video></figure>
+<figure class="shot"><button type="button" data-src="photos/5.jpg" data-cap="جنبك بحس بالأمان والراحة"><img src="photos/5.jpg" width="675" height="1200" alt="جنبك بحس بالأمان والراحة" loading="lazy"></button><figcaption>جنبك بحس بالأمان والراحة</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/18.jpg" data-cap="ولسه قدامنا خروجات وحكايات كتير سوا"><img src="photos/18.jpg" width="900" height="1200" alt="ولسه قدامنا خروجات وحكايات كتير سوا" loading="lazy"></button><figcaption>ولسه قدامنا خروجات وحكايات كتير سوا</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/4.jpg" data-cap="أنا وإنت.. وأي مكان بيحلو لما نروحه سوا"><img src="photos/4.jpg" width="900" height="1200" alt="أنا وإنت.. وأي مكان بيحلو لما نروحه سوا" loading="lazy"></button><figcaption>أنا وإنت.. وأي مكان بيحلو لما نروحه سوا</figcaption></figure>
+<figure class="shot video"><video muted loop playsinline preload="metadata" poster="media/v5.jpg" src="media/v5.mp4" width="464" height="832" tabindex="0" aria-label="فيديو لينا"></video></figure>
+<figure class="shot"><button type="button" data-src="photos/15.jpg" data-cap="ضحكتنا سوا مبتخلصش.. ويارب تفضل كده طول العمر"><img src="photos/15.jpg" width="675" height="1200" alt="ضحكتنا سوا مبتخلصش.. ويارب تفضل كده طول العمر" loading="lazy"></button><figcaption>ضحكتنا سوا مبتخلصش.. ويارب تفضل كده طول العمر</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/3.jpg" data-cap="بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا"><img src="photos/3.jpg" width="1200" height="964" alt="بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا" loading="lazy"></button><figcaption>بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/16.jpg" data-cap="فرحتك هي فرحتي، وبحب أشوفك مبسوط"><img src="photos/16.jpg" width="675" height="1200" alt="فرحتك هي فرحتي، وبحب أشوفك مبسوط" loading="lazy"></button><figcaption>فرحتك هي فرحتي، وبحب أشوفك مبسوط</figcaption></figure>
+<figure class="shot video"><video muted loop playsinline preload="metadata" poster="media/v6.jpg" src="media/v6.mp4" width="576" height="1024" tabindex="0" aria-label="فيديو لينا"></video></figure>
+<figure class="shot"><button type="button" data-src="photos/8.jpg" data-cap="قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص"><img src="photos/8.jpg" width="675" height="1200" alt="قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص" loading="lazy"></button><figcaption>قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/13.jpg" data-cap="حتى أبسط أكلة معاك بتبقى أحلى وجبة"><img src="photos/13.jpg" width="1200" height="675" alt="حتى أبسط أكلة معاك بتبقى أحلى وجبة" loading="lazy"></button><figcaption>حتى أبسط أكلة معاك بتبقى أحلى وجبة</figcaption></figure>
+<figure class="shot"><button type="button" data-src="photos/9.jpg" data-cap="ومعاك بحلم بكل اللي جاي"><img src="photos/9.jpg" width="676" height="1200" alt="ومعاك بحلم بكل اللي جاي" loading="lazy"></button><figcaption>ومعاك بحلم بكل اللي جاي</figcaption></figure>
+<figure class="shot video"><video muted loop playsinline preload="metadata" poster="media/v7.jpg" src="media/v7.mp4" width="576" height="1024" tabindex="0" aria-label="فيديو لينا"></video><figcaption>انت عارف انا بحب اليوم دا ازاي♥️</figcaption></figure>
   </section>
+  <div class="orn" aria-hidden="true">♥</div>
+  <section class="photos"><figure class="shot"><button type="button" data-src="photos/smoke.jpg" data-cap=""><img src="photos/smoke.jpg" width="704" height="1280" alt="إيدينا في بعض وسط الدخان الأحمر" loading="lazy"></button></figure><figure class="shot video"><video muted loop playsinline preload="metadata" poster="media/v1.jpg" src="media/v1.mp4" width="464" height="832" tabindex="0" aria-label="فيديو لينا"></video></figure><figure class="shot video"><video muted loop playsinline preload="metadata" poster="media/v2.jpg" src="media/v2.mp4" width="464" height="832" tabindex="0" aria-label="فيديو لينا"></video></figure></section>
+  <a class="qr" href="https://on.soundcloud.com/TGmReR86OsE3ZrM4GP" target="_blank" rel="noopener"><img src="photos/qr.png" width="996" height="996" alt="كود الأغنية"><span>اعمل سكان أو دوس على الكود</span></a>
 
   <div class="orn end" aria-hidden="true">♥</div>
 </main>
@@ -331,14 +337,34 @@ dialog figcaption{font-family:var(--display);font-size:1.25rem;line-height:1.9;t
   }
 
 
-  // video: pause the song while it plays, bring it back afterwards
-  var resumeSong = false;
-  document.querySelectorAll(".shot video").forEach(function(v){
-    v.addEventListener("play", function(){ resumeSong = !song.paused; if (resumeSong) song.pause(); });
-    var back = function(){ if (resumeSong && !document.hidden){ resumeSong = false; var p = song.play(); if (p && p.catch) p.catch(function(){}); } };
-    v.addEventListener("pause", back);
-    v.addEventListener("ended", back);
+  // videos: autoplay muted while visible; sound on tap or mouse hover
+  var vids = [].slice.call(document.querySelectorAll(".shot video")), resumeSong = false;
+  var play = function(v){ var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(function(){}); }); };
+  var back = function(){ if (resumeSong && vids.every(function(v){ return v.muted; })){ resumeSong = false; song.play().catch(function(){}); } };
+  var sound = function(v, on){
+    if (on){
+      vids.forEach(function(o){ o.muted = o !== v; });
+      if (v.dataset.silent) return back();
+      if (!song.paused){ resumeSong = true; song.pause(); }
+      play(v);
+    } else { v.muted = true; back(); }
+  };
+  vids.forEach(function(v){
+    v.muted = true;
+    if (/v[3-6]\.mp4$/.test(v.getAttribute("src"))) v.dataset.silent = "1";
+    var hovered = false;
+    v.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse"){ hovered = true; sound(v, true); } });
+    v.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse"){ hovered = false; sound(v, false); } });
+    v.addEventListener("click", function(){ sound(v, hovered || v.muted); play(v); });
+    v.addEventListener("keydown", function(e){ if (e.key === "Enter") sound(v, v.muted); });
   });
+  if ("IntersectionObserver" in window){
+    var vio = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting) play(v); else { v.pause(); sound(v, false); }
+    }); }, {threshold: .35});
+    vids.forEach(function(v){ vio.observe(v); });
+  } else vids.forEach(play);
 
   // photo viewer
   var box = document.getElementById("box"), big = document.getElementById("big"), bigcap = document.getElementById("bigcap");
