@@ -126,6 +126,26 @@ dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:n
 dialog::after{content:"♥ ♥ ♥";position:absolute;bottom:140px;left:24px;color:#ff8fa8;pointer-events:none;animation:rise 4s ease-in infinite}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}30%{opacity:.9}to{opacity:0;transform:translateY(-220px)}}
 @media(prefers-reduced-motion:reduce){#fx{display:none}.stem{stroke-dashoffset:0}.bloom,.leaf{transform:none}.words p{opacity:1;transform:none;filter:none}.forever{color:var(--gold)}}
+
+/* ===== level 2 ===== */
+.sub{text-align:center;margin:-20px 0 34px;font:700 1.3rem var(--t);color:var(--rose)}
+.orbit{margin:60px calc(50% - 50vw) 0;height:400px;display:grid;place-items:center;perspective:1000px;overflow:hidden;touch-action:pan-y;cursor:grab;background:radial-gradient(closest-side,#c9566f40,transparent)}
+.ring{position:relative;width:150px;height:230px;transform-style:preserve-3d}
+.ring button{position:absolute;inset:0;padding:6px;border:1px solid var(--gold);border-radius:14px;background:#fff;box-shadow:0 18px 30px -18px var(--ink);-webkit-box-reflect:below 8px linear-gradient(transparent 65%,#0004)}
+.ring img{width:100%;height:100%;object-fit:cover;border-radius:9px;pointer-events:none}
+.grid{perspective:1100px}
+.shot{transform:translate(60px,80px) rotateY(-35deg) scale(.85)}
+.shot:nth-child(even){transform:translate(-60px,80px) rotateY(35deg) scale(.85)}
+.day .shot:first-child{transform:translateY(90px) scale(.7)}
+.shot.in,.day .shot.in:first-child{transform:rotate(var(--r))}
+.shot video~*{pointer-events:none}
+.stage.fx0>*{animation:z0 1s var(--ease) both}
+.stage.fx1>*{animation:z1 1s var(--ease) both}
+.stage.fx2>*{animation:z2 1.1s var(--ease) both}
+.stage{perspective:1200px}
+@keyframes z0{from{opacity:0;transform:scale(1.35);filter:blur(16px)}}
+@keyframes z1{from{opacity:0;transform:rotateY(70deg) scale(.8)}}
+@keyframes z2{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(80% at 50% 50%)}}
 </style>
 </head>
 <body class="locked">
@@ -204,11 +224,7 @@ dialog::after{content:"♥ ♥ ♥";position:absolute;bottom:140px;left:24px;col
 
 
 var $=function(i){return document.getElementById(i)},song=$("song"),music=$("music"),box=$("box");
-var C=[
-["يوم فرحتنا",[["e2","نِدا.. إبراهيم وندى، ١١ ديسمبر ٢٠٢٦"],["e1","من اليوم ده والحكاية بقت رسمي"],["e4","إيدي في إيدك.. ده أحلى مكان ليا"],["e3","وسندت عليك.. واطمنت"],["v1","أول خطوة وإيدي في إيدك",1],["17","فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه"],["v2","وأحلى تورتة عشان كانت معاك",1],["6","الفرحة اللي في عنينا كانت أحلى من كل الزينة"],["smoke","إيدينا في بعض.. ومش هسيبها"]]],
-["إنت وأنا",[["14","قربك ليا هو أحلى حاجة في يومي"],["v7","انت عارف انا بحب اليوم دا ازاي♥️",1],["2","ضحكتك دي أحلى حاجة بشوفها"],["v4","وضحكتك لما تملى الكادر",1],["5","جنبك بحس بالأمان والراحة"],["15","ضحكتنا سوا مبتخلصش.. ويارب تفضل كده طول العمر"]]],
-["خروجاتنا",[["4","أنا وإنت.. وأي مكان بيحلو لما نروحه سوا"],["v5","بحب ضحكتك وإنت على طبيعتك",1],["18","ولسه قدامنا خروجات وحكايات كتير سوا"],["16","فرحتك هي فرحتي، وبحب أشوفك مبسوط"],["8","قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص"],["13","حتى أبسط أكلة معاك بتبقى أحلى وجبة"],["m1","ولفّتنا في المحلات"],["v8","وهزارنا اللي ملوش حل",1],["m3","أنا وإنت.. بس بشخصيتنا الكرتون"]]],
-["تفاصيلنا",[["3","بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا"],["v3","واهتمامك بأصغر حاجة تخصني",1],["v6","ماشيين سوا، وإيدي مش سايبة إيدك",1],["m2","خطوتنا سوا"],["9","ومعاك بحلم بكل اللي جاي"]]]];
+var C=[["يوم فرحتنا",[["e2","نِدا.. إبراهيم وندى، ١١ ديسمبر ٢٠٢٦"],["v1","أول خطوة وإيدي في إيدك",1],["17","فرحنا وضحكنا ورقصنا.. وكان يوم عمري ما هنساه"],["e3","وسندت عليك.. واطمنت"],["v2","وأحلى تورتة عشان كانت معاك",1],["6","الفرحة اللي في عنينا كانت أحلى من كل الزينة"],["smoke","إيدينا في بعض.. ومش هسيبها"],["e4","إيدي في إيدك.. ده أحلى مكان ليا"],["e1","من اليوم ده والحكاية بقت رسمي"]]],["إنت وأنا",[["14","قربك ليا هو أحلى حاجة في يومي"],["v7","انت عارف انا بحب اليوم دا ازاي♥️",1],["2","ضحكتك دي أحلى حاجة بشوفها"],["v4","وضحكتك لما تملى الكادر",1],["5","جنبك بحس بالأمان والراحة"],["v3","واهتمامك بأصغر حاجة تخصني",1],["15","ضحكتنا سوا مبتخلصش.. ويارب تفضل كده طول العمر"]]],["خروجاتنا",[["4","أنا وإنت.. وأي مكان بيحلو لما نروحه سوا"],["v5","بحب ضحكتك وإنت على طبيعتك",1],["18","ولسه قدامنا خروجات وحكايات كتير سوا"],["16","فرحتك هي فرحتي، وبحب أشوفك مبسوط"],["8","قهوتنا وسهرتنا وكلامنا اللي عمره ما بيخلص"],["13","حتى أبسط أكلة معاك بتبقى أحلى وجبة"],["m1","ولفّتنا في المحلات"],["v8","وهزارنا اللي ملوش حل",1],["m3","أنا وإنت.. بس بشخصيتنا الكرتون"]]],["تفاصيلنا",[["3","بحب تفاصيلنا الصغيرة اللي مفيش حد يعرفها غيرنا"],["v6","ماشيين سوا، وإيدي مش سايبة إيدك",1],["m2","خطوتنا سوا"],["9","ومعاك بحلم بكل اللي جاي"]]]];
 var all=[],R=[-2,1.6,-1,2];
 C.forEach(function(c){
  var h=document.createElement("h2");h.className="ch";h.textContent=c[0];
@@ -385,6 +401,31 @@ var t=new Date();$("days").textContent=Math.max(0,Math.round((Date.UTC(t.getFull
 /* tap the heart */
 var L=["عشان معاك بحس إني على طبيعتي.","عشان بتهتم بأصغر تفصيلة تخصني.","عشان إيدك عمرها ما سابت إيدي.","عشان إنت أماني وراحتي.","عشان ضحكتك أحلى حاجة بشوفها.","عشان معاك أبسط يوم بيبقى حكاية.","عشان إنت صاحبي قبل ما تكون حبيبي.","ومن غير أسباب.. بحبك وخلاص ♥"],k=0;
 $("big").onclick=function(){var r=$("reason"),b=this.getBoundingClientRect();r.textContent=L[k++%L.length];r.classList.remove("pop");void r.offsetWidth;r.classList.add("pop");burst(b.left+b.width/2,b.top+b.height/2,45)};
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var subs={"إنت وأنا":"أقرب اتنين لبعض","خروجاتنا":"كل مكان معاك ليه حكاية","تفاصيلنا":"الحاجات الصغيرة اللي بتفرق"};
+document.querySelectorAll(".ch").forEach(function(h){var t=subs[h.textContent];if(t){var p=document.createElement("p");p.className="sub";p.textContent=t;h.after(p)}});
+/* 3D ring */
+var o=document.createElement("div"),r=document.createElement("div");o.className="orbit";r.className="ring";o.appendChild(r);
+var ids=["e2","e4","14","4","8","18","17","2"],moved=0;
+ids.forEach(function(id,i){
+ var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","افتح الصورة");
+ b.style.transform="rotateY("+i*360/ids.length+"deg) translateZ(210px)";
+ b.innerHTML='<img src="'+id+'.jpg" alt="">';
+ b.onclick=function(){if(moved>8)return;var m=document.querySelector('.shot img[src="'+id+'.jpg"]');if(m)m.closest("button").click()};
+ r.appendChild(b);
+});
+$("start").before(o);
+var ang=0,x0=null,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+o.onpointerdown=function(e){x0=e.clientX;moved=0};
+addEventListener("pointermove",function(e){if(x0===null)return;var d=e.clientX-x0;x0=e.clientX;moved+=Math.abs(d);ang+=d*.4});
+addEventListener("pointerup",function(){x0=null});addEventListener("pointercancel",function(){x0=null});
+(function spin(){if(x0===null&&!calm)ang+=.18;r.style.transform="rotateX(-4deg) rotateY("+ang+"deg)";requestAnimationFrame(spin)})();
+/* a different transition for every slide */
+var n=0;new MutationObserver(function(){var s=$("slot").querySelector(".stage");if(s)s.classList.add("fx"+(n++%3))}).observe($("slot"),{childList:true});
 })();
 </script>
 </body>
